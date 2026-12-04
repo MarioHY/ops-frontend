@@ -1,0 +1,8 @@
+{
+  "files": [],
+  // 总入口，引用2个ts配置
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

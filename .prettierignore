@@ -1,0 +1,6 @@
+# https://www.prettier.cn/docs/ignore
+/dist/*
+.local
+/node_modules/**
+
+/public/*
