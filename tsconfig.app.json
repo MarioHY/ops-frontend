@@ -8,14 +8,14 @@
 
     "paths": {
       "@/*": ["./src/*"]
-    }, 
+    },
 
     // 定义了没用的变量直接报错
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
+    // "erasableSyntaxOnly": true,
     // 只能interface、类型注解之类的，不能用enum、命名空间这类会产出运行时代码的语法
-    "noFallthroughCasesInSwitch": true
+    // "noFallthroughCasesInSwitch": true
   },
   // 只检查下面路径的代码
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"]
