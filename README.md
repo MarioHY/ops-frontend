@@ -10,13 +10,21 @@ npm install -D unplugin-auto-import unplugin-vue-components
 
 
 > 
-安装axios、pinia、vue-router、element-plus
+安装  
+* `axios`：基于 Promise 的 HTTP 库
+* `pinia`：状态管理库
+* `vue-router`：Vue.js 官方路由库
+* `element-plus`：基于 Vue 3 的组件库
+* `scss`：CSS 预处理器
+* `vue-i18n`：国际化插件
 ```bash
 # --save将指定包信息添加到package.json文件的dependencies中
 npm install
 npm install axios --save
 npm install pinia @vue/devtools-api --save
+npm install pinia-plugin-persistedstate --save
 npm install vue-router --save
 npm install element-plus --save
 npm install scss --save
+npm install vue-i18n@11 --save
 ```

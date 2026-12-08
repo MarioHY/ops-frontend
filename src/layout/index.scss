@@ -14,7 +14,9 @@ $full-width: 100vw;
     }
 
     .el-aside {
-        width: 200px;
+        // width: 200px;
+        width: auto;// 改成auto让折叠
+        border-right: 1px solid #cccccc;
     }
 
     // .el-footer {

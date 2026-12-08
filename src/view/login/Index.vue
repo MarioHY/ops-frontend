@@ -1,11 +1,19 @@
 <script setup lang="ts">
-import { reactive, ref, watch } from 'vue';
+import { computed, reactive, ref, watch } from 'vue';
 import { User, Lock } from '@element-plus/icons-vue'; // element图标
 import { ElMessage } from 'element-plus'; // 弹出信息
 import { useRouter } from 'vue-router'; // router
 import type { FormInstance, FormRules } from 'element-plus';
 import { login } from '@/api/modules/auth'; //登录函数
 import { CONFIG } from '@/config'; // 全局配置
+import { useI18n } from 'vue-i18n'; // i18n国际化
+const { t, locale } = useI18n();
+
+// 切换中英文
+const toggleLang = () => {
+    locale.value = locale.value === 'zh' ? 'en' : 'zh';
+    localStorage.setItem('lang', locale.value); // 同样存储到浏览器
+};
 
 const loginInfo = reactive<{ username: string; password: string }>({
     username: '',
@@ -15,10 +23,11 @@ const router = useRouter();
 const loginRef = ref<FormInstance>();
 // rules下面对应iteam的prop属性进行匹配校验
 // blur当选择器的输入框失去焦点时触发
-const rules: FormRules = reactive({
-    username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
-    password: [{ required: true, message: '请输入密码', trigger: 'blur' }],
-});
+// computed
+const rules = computed<FormRules>(() => ({
+    username: [{ required: true, message: t('login.usernameRequired'), trigger: 'blur' }],
+    password: [{ required: true, message: t('login.passwordRequired'), trigger: 'blur' }],
+}));
 
 // 动态绑定disabled属性
 const loginButtonDisabled = ref(true);
@@ -76,10 +85,15 @@ const submitForm = async (formEl: FormInstance | undefined) => {
 
 <template>
     <div class="login-page">
+        <!-- 右上角语言切换 -->
+        <div class="lang-switch" @click="toggleLang">
+            {{ locale === 'zh' ? 'English' : '中文' }}
+        </div>
+
         <div class="login-card">
             <div class="login-header">
-                <h1 class="login-title">集群运维平台</h1>
-                <p class="login-subtitle">多节点集群 · 统一运维管理</p>
+                <h1 class="login-title">{{ $t('login.title') }}</h1>
+                <p class="login-subtitle">{{ $t('login.subtitle') }}</p>
             </div>
             <!-- formRef这个会自动将el-form组件的实例赋值给loginRef.value -->
             <el-form ref="loginRef" :model="loginInfo" :rules="rules" size="large">
@@ -87,7 +101,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
                     <el-input
                         v-model="loginInfo.username"
                         :prefix-icon="User"
-                        placeholder="用户名"
+                        :placeholder="t('login.username')"
                         clearable
                         autocomplete="off"
                     />
@@ -98,7 +112,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
                         v-model="loginInfo.password"
                         :prefix-icon="Lock"
                         type="password"
-                        placeholder="密码"
+                        :placeholder="t('login.password')"
                         show-password
                         autocomplete="off"
                     />
@@ -106,17 +120,37 @@ const submitForm = async (formEl: FormInstance | undefined) => {
 
                 <el-form-item>
                     <el-button class="login-btn" type="primary" :disabled="loginButtonDisabled" @click="submitForm">
-                        登 录
+                        {{ t('login.submit') }}
                     </el-button>
                 </el-form-item>
             </el-form>
         </div>
 
-        <!-- <div class="login-copyright">© 2026 集群运维平台</div> -->
+        <!-- <div class="login-copyright">{{ t('login.copyright') }}</div> -->
     </div>
 </template>
 
 <style scoped lang="scss">
+.lang-switch {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: #6b7280;
+    cursor: pointer;
+    user-select: none;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    transition: all 0.2s;
+
+    &:hover {
+        color: #3b82f6;
+        border-color: #3b82f6;
+    }
+}
+
 .login-page {
     // 配置Elementplus主颜色
     --el-color-primary: #3b82f6;
