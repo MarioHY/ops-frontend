@@ -2,36 +2,48 @@
 import Aside from './components/Aside.vue';
 import Footer from './components/Footer.vue';
 import Header from './components/Header.vue';
-import Main from './components/Main.vue';
 </script>
 
 <template>
     <div class="common-layout">
         <el-container class="el-container">
-            <Aside></Aside>
+            <el-aside>
+                <Aside>
+                    <slot name="Aside"></slot>
+                </Aside>
+            </el-aside>
             <el-container class="el-container_el-container">
-                <Header></Header>
-                <Main></Main>
-                <Footer></Footer>
+                <el-header>
+                    <Header>
+                        <slot name="Header"></slot>
+                    </Header>
+                </el-header>
+                <el-main>
+                    Main
+                    <router-view></router-view>
+                </el-main>
+                <el-footer>
+                    <Footer>
+                        <slot name="Footer"></slot>
+                    </Footer>
+                </el-footer>
             </el-container>
         </el-container>
     </div>
 </template>
 
 <style scoped lang="scss">
-.el-container {
-    /*
-  100%只是填满店当前的元素,就是会受限于父元素
-  vh不会受限于父元素
-   */
-    height: 100vh;
-    width: 100vw;
-}
-
-.el-container_el-container {
-    /* 弹性布局 */
-    /* 右侧列布局 */
-    display: flex;
-    flex-direction: column;
-}
+// 新版本改为use了
+@use './index.scss';
+// .el-container {
+//     height: $full-height;
+//     width: $full-width;
+//     // 子代只会继承文字样式类
+//     &_el-container {
+//         // &会替换成.el-container，编译后就是.el-container_el-container
+//         // 右侧列布局
+//         display: flex;
+//         flex-direction: column;
+//     }
+// }
 </style>

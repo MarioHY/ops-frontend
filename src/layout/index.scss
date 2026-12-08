@@ -1,0 +1,30 @@
+$full-height: 100vh; // 变量
+$full-width: 100vw;
+.el-container {
+    display: flex;
+    height: $full-height;
+    width: $full-width;
+
+    // 子代只会继承文字样式类
+    &_el-container {
+        // &会替换成.el-container，编译后就是.el-container_el-container
+        // 右侧列布局
+        display: flex;
+        flex-direction: column;
+    }
+
+    .el-aside {
+        width: 200px;
+    }
+
+    // .el-footer {
+    //     height: auto;
+    //     padding: 0;
+    // }
+
+    // .el-main {
+    //     box-sizing: border-box;
+    //     overflow-x: hidden;
+    //     background-color: #f4f4f4;
+    // }
+}

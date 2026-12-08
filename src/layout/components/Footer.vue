@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-    <el-footer>Footer</el-footer>
+    <slot></slot>
 </template>
 
 <style scoped lang="scss"></style>

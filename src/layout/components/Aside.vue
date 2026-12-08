@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-    <el-aside width="200px">Aside</el-aside>
+    <slot></slot>
 </template>
 
 <style scoped lang="scss"></style>

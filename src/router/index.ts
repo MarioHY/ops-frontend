@@ -1,9 +1,9 @@
 // 导入创建路由的方法
 import { createRouter, createWebHashHistory } from 'vue-router';
 import { CONFIG } from '../config/index.ts'; // 公共配置
-const Login = () => import('../view/Login.vue');
+const Login = () => import('../view/login/Index.vue');
 // const Index = () => import("../view/Index.vue");
-const Layout = () => import('../layout/Index.vue');
+const Layout = () => import('../components/ops-layout/Index.vue');
 
 // 定义路由映射
 const routes = [

@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-    <el-header>Header</el-header>
+    <slot></slot>
 </template>
 
 <style scoped lang="scss"></style>
