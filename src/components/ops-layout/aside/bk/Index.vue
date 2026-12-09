@@ -17,15 +17,17 @@ import {
     Expand,
     Grid,
 } from '@element-plus/icons-vue';
+import { useI18n } from 'vue-i18n';
+const { t } = useI18n();
 
 const route = useRoute();
 const router = useRouter();
 const appStore = useAppStore();
 
 const activeMenu = computed(() => route.path);
-const { isCollapse } = storeToRefs(appStore);
+const { isCollapse } = storeToRefs(appStore); // 获取pinia存储的是否折叠全局变量
 
-const toggleCollapse = () => appStore.toggleCollapse();
+const toggleCollapse = () => appStore.toggleCollapse(); // 获取修改折叠变量的全局函数
 
 // 退出登录,清除token、回登录页
 const logout = () => {
@@ -39,7 +41,7 @@ const logout = () => {
         <div class="aside-logo">
             <!-- <span class="aside-logo-dot"></span> -->
             <el-icon v-show="isCollapse"><Grid /></el-icon>
-            <span class="aside-logo-title">集群运维平台</span>
+            <span class="aside-logo-title">{{ t('app.title') }}</span>
         </div>
 
         <el-scrollbar class="aside-scroll">
@@ -51,71 +53,63 @@ const logout = () => {
                 :unique-opened="true"
                 class="aside-menu"
             >
-                <el-tooltip :disabled="!isCollapse" content="仪表盘" placement="right">
+                <el-tooltip :disabled="!isCollapse" :content="t('menu.dashboard')" placement="right">
                     <el-menu-item index="/dashboard">
                         <el-icon><Odometer /></el-icon>
-                        <span>仪表盘</span>
+                        <span>{{ t('menu.dashboard') }}</span>
                     </el-menu-item>
                 </el-tooltip>
-
-                <!-- <el-tooltip :disabled="!isCollapse" content="节点管理" placement="right">
-                    <el-menu-item index="/host">
-                        <el-icon><Monitor /></el-icon>
-                        <span>节点管理</span>
-                    </el-menu-item>
-                </el-tooltip> -->
 
                 <el-sub-menu index="/host">
                     <template #title>
                         <el-icon><Monitor /></el-icon>
-                        <span>节点管理</span>
+                        <span>{{ t('menu.host') }}</span>
                     </template>
-                    <el-menu-item index="/host/overview">节点概览</el-menu-item>
-                    <el-menu-item index="/host/file">文件管理</el-menu-item>
+                    <el-menu-item index="/host/overview">{{ t('menu.hostOverview') }}</el-menu-item>
+                    <el-menu-item index="/host/file">{{ t('menu.hostFile') }}</el-menu-item>
                 </el-sub-menu>
 
                 <el-sub-menu index="/cluster">
                     <template #title>
                         <el-icon><Connection /></el-icon>
-                        <span>集群管理</span>
+                        <span>{{ t('menu.cluster') }}</span>
                     </template>
-                    <el-menu-item index="/cluster/overview">集群概览</el-menu-item>
-                    <el-menu-item index="/cluster/node">节点列表</el-menu-item>
+                    <el-menu-item index="/cluster/overview">{{ t('menu.clusterOverview') }}</el-menu-item>
+                    <el-menu-item index="/cluster/node">{{ t('menu.clusterNode') }}</el-menu-item>
                 </el-sub-menu>
 
-                <el-tooltip :disabled="!isCollapse" content="容器管理" placement="right">
+                <el-tooltip :disabled="!isCollapse" :content="t('menu.container')" placement="right">
                     <el-menu-item index="/container">
                         <el-icon><Box /></el-icon>
-                        <span>容器管理</span>
+                        <span>{{ t('menu.container') }}</span>
                     </el-menu-item>
                 </el-tooltip>
 
-                <el-tooltip :disabled="!isCollapse" content="监控告警" placement="right">
+                <el-tooltip :disabled="!isCollapse" :content="t('menu.monitor')" placement="right">
                     <el-menu-item index="/monitor">
                         <el-icon><DataLine /></el-icon>
-                        <span>监控告警</span>
+                        <span>{{ t('menu.monitor') }}</span>
                     </el-menu-item>
                 </el-tooltip>
 
-                <el-tooltip :disabled="!isCollapse" content="操作日志" placement="right">
+                <el-tooltip :disabled="!isCollapse" :content="t('menu.log')" placement="right">
                     <el-menu-item index="/log">
                         <el-icon><Document /></el-icon>
-                        <span>操作日志</span>
+                        <span>{{ t('menu.log') }}</span>
                     </el-menu-item>
                 </el-tooltip>
 
-                <el-tooltip :disabled="!isCollapse" content="系统设置" placement="right">
+                <el-tooltip :disabled="!isCollapse" :content="t('menu.setting')" placement="right">
                     <el-menu-item index="/setting">
                         <el-icon><Setting /></el-icon>
-                        <span>系统设置</span>
+                        <span>{{ t('menu.setting') }}</span>
                     </el-menu-item>
                 </el-tooltip>
 
-                <!-- 退出登录：参考 1Panel，index 空串 + 点击内部元素触发，避免 router 跳转 -->
-                <el-tooltip :disabled="!isCollapse" content="退出登录" placement="right">
+                <el-tooltip :disabled="!isCollapse" :content="t('menu.logout')" placement="right">
                     <el-menu-item index="">
                         <el-icon @click="logout"><SwitchButton /></el-icon>
-                        <span @click="logout">退出登录</span>
+                        <span @click="logout">{{ t('menu.logout') }}</span>
                     </el-menu-item>
                 </el-tooltip>
             </el-menu>

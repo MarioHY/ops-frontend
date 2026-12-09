@@ -1,35 +1,28 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+// 只读路由信息、路由实例
 import { useRoute, useRouter } from 'vue-router';
 import { storeToRefs } from 'pinia';
-import { useAppStore } from '@/store/modules/app';
-import { CONFIG } from '@/config';
-import {
-    Odometer,
-    Monitor,
-    Connection,
-    Box,
-    DataLine,
-    Document,
-    Setting,
-    SwitchButton,
-    Fold,
-    Expand,
-    Grid,
-} from '@element-plus/icons-vue';
 import { useI18n } from 'vue-i18n';
-const { t } = useI18n();
+import { useAppStore } from '@/store/modules/app';
+import { useMenuStore } from '@/store/modules/menu';
+import { CONFIG } from '@/config';
+import SidebarItem from './components/SidebarItem.vue';
+import { SwitchButton, Fold, Expand, Grid } from '@element-plus/icons-vue';
 
-const route = useRoute();
-const router = useRouter();
-const appStore = useAppStore();
+const { t } = useI18n(); // 翻译函数
+const route = useRoute(); //路由信息
+const router = useRouter(); //路由操作
+const appStore = useAppStore(); // 包含侧边栏折叠状态
+const menuStore = useMenuStore(); // 包含侧边栏菜单路由信息
 
-const activeMenu = computed(() => route.path);
-const { isCollapse } = storeToRefs(appStore);
+const activeMenu = computed(() => route.path); // 当前高亮菜单为当前路由路径
+const { isCollapse } = storeToRefs(appStore); //取出折叠状态
+const { menus } = storeToRefs(menuStore); // 取出侧边栏菜单信息
 
+// 获取对应切换折叠状态函数
 const toggleCollapse = () => appStore.toggleCollapse();
-
-// 退出登录,清除token、回登录页
+// 退出
 const logout = () => {
     window.localStorage.removeItem(CONFIG.TOKEN_NAME);
     router.replace('/login');
@@ -37,14 +30,24 @@ const logout = () => {
 </script>
 
 <template>
+    <!-- 如果折叠状态为true，class类别为is-collapse -->
     <div class="aside" :class="{ 'is-collapse': isCollapse }">
         <div class="aside-logo">
-            <!-- <span class="aside-logo-dot"></span> -->
+            <!-- 项目标题图标 -->
             <el-icon v-show="isCollapse"><Grid /></el-icon>
+            <!-- 标题 -->
             <span class="aside-logo-title">{{ t('app.title') }}</span>
         </div>
 
+        <!-- 菜单区域 -->
         <el-scrollbar class="aside-scroll">
+            <!--
+            高亮路由区域
+            点菜单项时，用它的index当路由路径自动跳转
+            折叠模式
+            关掉el-menu内部折叠动画
+            同时只展开一个子菜单
+            -->
             <el-menu
                 :default-active="activeMenu"
                 :router="true"
@@ -53,60 +56,12 @@ const logout = () => {
                 :unique-opened="true"
                 class="aside-menu"
             >
-                <el-tooltip :disabled="!isCollapse" :content="t('menu.dashboard')" placement="right">
-                    <el-menu-item index="/dashboard">
-                        <el-icon><Odometer /></el-icon>
-                        <span>{{ t('menu.dashboard') }}</span>
-                    </el-menu-item>
-                </el-tooltip>
+                <!-- 遍历侧边栏路由菜单生成侧边栏 -->
+                <SidebarItem :menu-list="menus" />
 
-                <el-sub-menu index="/host">
-                    <template #title>
-                        <el-icon><Monitor /></el-icon>
-                        <span>{{ t('menu.host') }}</span>
-                    </template>
-                    <el-menu-item index="/host/overview">{{ t('menu.hostOverview') }}</el-menu-item>
-                    <el-menu-item index="/host/file">{{ t('menu.hostFile') }}</el-menu-item>
-                </el-sub-menu>
-
-                <el-sub-menu index="/cluster">
-                    <template #title>
-                        <el-icon><Connection /></el-icon>
-                        <span>{{ t('menu.cluster') }}</span>
-                    </template>
-                    <el-menu-item index="/cluster/overview">{{ t('menu.clusterOverview') }}</el-menu-item>
-                    <el-menu-item index="/cluster/node">{{ t('menu.clusterNode') }}</el-menu-item>
-                </el-sub-menu>
-
-                <el-tooltip :disabled="!isCollapse" :content="t('menu.container')" placement="right">
-                    <el-menu-item index="/container">
-                        <el-icon><Box /></el-icon>
-                        <span>{{ t('menu.container') }}</span>
-                    </el-menu-item>
-                </el-tooltip>
-
-                <el-tooltip :disabled="!isCollapse" :content="t('menu.monitor')" placement="right">
-                    <el-menu-item index="/monitor">
-                        <el-icon><DataLine /></el-icon>
-                        <span>{{ t('menu.monitor') }}</span>
-                    </el-menu-item>
-                </el-tooltip>
-
-                <el-tooltip :disabled="!isCollapse" :content="t('menu.log')" placement="right">
-                    <el-menu-item index="/log">
-                        <el-icon><Document /></el-icon>
-                        <span>{{ t('menu.log') }}</span>
-                    </el-menu-item>
-                </el-tooltip>
-
-                <el-tooltip :disabled="!isCollapse" :content="t('menu.setting')" placement="right">
-                    <el-menu-item index="/setting">
-                        <el-icon><Setting /></el-icon>
-                        <span>{{ t('menu.setting') }}</span>
-                    </el-menu-item>
-                </el-tooltip>
-
+                <!-- 退出登录 -->
                 <el-tooltip :disabled="!isCollapse" :content="t('menu.logout')" placement="right">
+                    <!-- index为空避免触发路由跳转 -->
                     <el-menu-item index="">
                         <el-icon @click="logout"><SwitchButton /></el-icon>
                         <span @click="logout">{{ t('menu.logout') }}</span>

@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 
+////////////////// 持久化存储侧边栏折叠状态 ///////////////////
 export const useAppStore = defineStore(
     'app',
     () => {
@@ -14,6 +15,6 @@ export const useAppStore = defineStore(
         return { isCollapse, toggleCollapse };
     },
     {
-        persist: true, // 持久化到 localStorage，刷新后记住折叠状态
+        persist: true, // 持久化到localStorage
     },
 );
