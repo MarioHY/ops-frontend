@@ -8,11 +8,13 @@ import { login } from '@/api/modules/auth'; //登录函数
 import { CONFIG } from '@/config'; // 全局配置
 import { useI18n } from 'vue-i18n'; // i18n国际化
 const { t, locale } = useI18n();
+import storage from '@/utils/storage';
 
 // 切换中英文
 const toggleLang = () => {
     locale.value = locale.value === 'zh' ? 'en' : 'zh';
-    localStorage.setItem('lang', locale.value); // 同样存储到浏览器
+    // localStorage.setItem('lang', locale.value); // 同样存储到浏览器
+    storage.set('lang', locale.value);
 };
 
 const loginInfo = reactive<{ username: string; password: string }>({
@@ -54,7 +56,8 @@ watch([() => loginInfo.username, () => loginInfo.password], () => {
 // then和catch都是等待结果，等于login发请求返回promise
 // async函数,即使你return普通值，也会被自动包成 Promise(副作用),await只能在async用，
 // await等该Promise完成，拿到结果后再继续往下走
-const submitForm = async (formEl: FormInstance | undefined) => {
+//   if (!formEl) return;
+const submitForm = async () => {
     console.log('loginInfo:', loginInfo);
     try {
         // 输出为resolve传入的值
@@ -66,7 +69,8 @@ const submitForm = async (formEl: FormInstance | undefined) => {
             // 先拿到token
             const token = response.data.token;
             // 浏览器存储token
-            window.localStorage.setItem(CONFIG.TOKEN_NAME, token);
+            // window.localStorage.setItem(CONFIG.TOKEN_NAME, token);
+            storage.set(CONFIG.TOKEN_NAME, token);
             // 登录成功
             ElMessage({
                 message: response.message,

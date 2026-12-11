@@ -10,6 +10,7 @@ import axios from 'axios'; //promise封装的请求
 import type { AxiosInstance, AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios';
 import type { ResultData } from './interface'; // 返回接口,type声明为类型
 import { ResultEnum } from '@/enums/httpEnum';
+import storage from '@/utils/storage';
 
 // axios统一全局配置
 const config: AxiosRequestConfig = {
@@ -29,7 +30,7 @@ class HttpRequest {
                 console.log('请求拦截器:', config);
 
                 // 如果有token，请求时注入token,??当左边为null或undefined时赋值为右边默认值
-                const token = window.localStorage.getItem(CONFIG.TOKEN_NAME) ?? '';
+                const token = storage.get(CONFIG.TOKEN_NAME) ?? '';
                 config.headers.set(CONFIG.TOKEN_NAME, token);
 
                 return Promise.resolve(config);
@@ -54,13 +55,14 @@ class HttpRequest {
                     return Promise.resolve(data);
                 } else if (data.status === ResultEnum.OVERDUE || data.status === ResultEnum.FORBIDDEN) {
                     // 如果是401认证token过期或者403没权限
-                    window.localStorage.removeItem(CONFIG.TOKEN_NAME);
+                    // window.localStorage.removeItem(CONFIG.TOKEN_NAME);
+                    storage.remove(CONFIG.TOKEN_NAME);
                     ElMessage({
                         type: 'warning',
                         message: data.message || '登录已过期，请重新登录',
                     });
                     // router4的currentRoute是ref
-                    router.currentRoute.value.path != '/login' && router.replace({ path: '/login' });
+                    void (router.currentRoute.value.path != '/login' && router.replace({ path: '/login' }));
                     return Promise.reject(data);
                 }
                 ElMessage({ type: 'error', message: data.message || '请求失败' });

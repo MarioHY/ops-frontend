@@ -1,6 +1,7 @@
 // 路由实例、url的hash#模式、导入类型
 import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router';
 import { CONFIG } from '@/config';
+import storage from '@/utils/storage';
 
 // 通过glob按通配符匹配导入所以文件，eager立即导入不懒加载，每个文件的内容是{default: RouteRecordRaw }
 // 返回{ 文件路径: {default：xxx} }
@@ -49,9 +50,10 @@ router.beforeEach((to) => {
     // console.log("next:", next);新版本函数签名不用next，直接return表示
 
     // 判断本地是否有token
-    const token = window.localStorage.getItem(CONFIG.TOKEN_NAME);
+    const token = storage.get(CONFIG.TOKEN_NAME);
     const requireAuth = to.meta.requiresAuth;
-    const toLogin = to.path.indexOf('/login'); //如果是/login开头的，会返回0，不是返回01
+    const toLogin: boolean = to.path === '/login';
+    // const toLogin = to.path.indexOf('/login'); //如果是/login开头的，会返回0，不是返回01
 
     if (requireAuth && !token) {
         // 如果网页需要认证，且没有token,去登录
@@ -61,7 +63,7 @@ router.beforeEach((to) => {
         // 如果去login页面，但有token，回首页
         return '/';
     }
-    // 都正常就正常返回
+    // 都正常就return或者return true或者不return
     return;
 });
 // 把当前模块的router作为默认{default: xxx}导出,让其他文件可以导入

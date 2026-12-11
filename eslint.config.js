@@ -24,7 +24,7 @@ export default defineConfigWithVueTs(
     {
         name: 'app/rules',
         rules: {
-            'vue/multi-word-component-names': 'error', // 组件名必须多单词
+            'vue/multi-word-component-names': 'off', // 组件名必须多单词关闭
             '@typescript-eslint/no-explicit-any': 'warn', // 尽量别用any，用就警告
         },
     },

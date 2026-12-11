@@ -9,6 +9,7 @@ import { useMenuStore } from '@/store/modules/menu';
 import { CONFIG } from '@/config';
 import SidebarItem from './components/SidebarItem.vue';
 import { SwitchButton, Fold, Expand, Grid } from '@element-plus/icons-vue';
+import storage from '@/utils/storage';
 
 const { t } = useI18n(); // 翻译函数
 const route = useRoute(); //路由信息
@@ -24,7 +25,8 @@ const { menus } = storeToRefs(menuStore); // 取出侧边栏菜单信息
 const toggleCollapse = () => appStore.toggleCollapse();
 // 退出
 const logout = () => {
-    window.localStorage.removeItem(CONFIG.TOKEN_NAME);
+    // window.localStorage.removeItem(CONFIG.TOKEN_NAME);
+    storage.remove(CONFIG.TOKEN_NAME);
     router.replace('/login');
 };
 </script>
