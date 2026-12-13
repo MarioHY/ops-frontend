@@ -10,6 +10,7 @@ import ElementPlus from 'element-plus';
 // 国际化中英文翻译
 import i18n from './i18n/index';
 import 'element-plus/dist/index.css';
+import '@/assets/iconfont/iconfont.js'; // 阿里icon图标库
 const app = createApp(App);
 app.use(router).use(pinia).use(i18n).use(ElementPlus);
 app.mount('#app');

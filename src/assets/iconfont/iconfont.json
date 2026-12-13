@@ -1,0 +1,16 @@
+{
+    "id": "5260797",
+    "name": "前端",
+    "font_family": "iconfont",
+    "css_prefix_text": "icon-",
+    "description": "",
+    "glyphs": [
+        {
+            "icon_id": "3739760",
+            "name": "用户管理",
+            "font_class": "yonghuguanli",
+            "unicode": "e619",
+            "unicode_decimal": 58905
+        }
+    ]
+}

@@ -20,6 +20,10 @@ export default {
         log: '操作日志',
         setting: '系统设置',
         logout: '退出登录',
+        //
+        user: '用户管理',
+        userList: '用户列表',
+        userAdd: '添加用户',
     },
     login: {
         title: '集群运维平台',

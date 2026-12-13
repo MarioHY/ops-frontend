@@ -12,7 +12,12 @@ export default defineConfigWithVueTs(
     // 忽略目录
     {
         name: 'app/ignores',
-        ignores: ['**/dist/**', '**/dist-ssr/**', '**/coverage/**'],
+        ignores: [
+            '**/dist/**',
+            '**/dist-ssr/**',
+            '**/coverage/**',
+            '**/assets/iconfont/**', //忽略阿里iconfont生成的文件
+        ],
     },
     // Vue基础规则,essential只开必须的规则,够用就行
     pluginVue.configs['flat/essential'],

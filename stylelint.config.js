@@ -1,4 +1,6 @@
 export default {
+    ignores: ['src/assets/**'], // iconfont等生成文件
+
     extends: [
         'stylelint-config-standard-scss',
         'stylelint-config-recommended-vue/scss',
@@ -17,6 +19,13 @@ export default {
             true,
             {
                 ignorePseudoClasses: ['global', 'v-deep', 'deep'], // 兼容 Vue深度选择器
+            },
+        ],
+        // 规则忽略特定的字体名称
+        'font-family-no-missing-generic-family-keyword': [
+            true,
+            {
+                ignoreFontFamilies: ['iconfont'],
             },
         ],
         'property-no-unknown': null, // 允许未知属性

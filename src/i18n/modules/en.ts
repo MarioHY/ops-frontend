@@ -19,6 +19,10 @@ export default {
         log: 'Logs',
         setting: 'Settings',
         logout: 'Logout',
+        //
+        user: 'Users',
+        userList: 'User List',
+        userAdd: 'Add User',
     },
     login: {
         title: 'Cluster Ops Platform',

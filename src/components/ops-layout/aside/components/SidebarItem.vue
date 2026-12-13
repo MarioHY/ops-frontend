@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n';
 import { storeToRefs } from 'pinia';
 import type { RouteRecordRaw } from 'vue-router'; // 路由类型
 import { useAppStore } from '@/store/modules/app';
+import MenuIcon from '@/components/icon/MenuIcon.vue';
 
 // 声明父组件能传递的参数
 defineProps<{
@@ -14,7 +15,6 @@ const { t } = useI18n(); // 拿到翻译函数t
 const appStore = useAppStore();
 const { isCollapse } = storeToRefs(appStore); // 获取侧边栏折叠状态
 </script>
-
 
 <!--
 递归渲染逻辑
@@ -41,10 +41,12 @@ renderMenu(menus);   // 顶层调用，不传第二个参数
         <el-sub-menu v-if="item.children && item.children.length > 1" :index="item.path">
             <!-- 标题 -->
             <template #title>
-                <el-icon v-if="item.meta?.icon">
-                    <!-- :is动态渲染icon图标 -->
-                    <component :is="item.meta.icon" />
-                </el-icon>
+                <!-- <el-icon v-if="item.meta?.icon"> -->
+                <!-- :is动态渲染icon图标 -->
+                <!-- <component :is="item.meta.icon" /> -->
+                <!-- </el-icon> -->
+                <MenuIcon v-if="item.meta?.icon" :icon="item.meta.icon" />
+
                 <span>{{ t(item.meta?.title as string) }}</span>
             </template>
             <!-- 递归调用自己打上isNested标记 -->
@@ -59,18 +61,22 @@ renderMenu(menus);   // 顶层调用，不传第二个参数
             placement="right"
         >
             <el-menu-item :index="item.path">
-                <el-icon v-if="item.meta?.icon">
-                    <component :is="item.meta.icon" />
-                </el-icon>
+                <!-- <el-icon v-if="item.meta?.icon"> -->
+                <!-- <component :is="item.meta.icon" /> -->
+                <!-- </el-icon> -->
+                <MenuIcon v-if="item.meta?.icon" :icon="item.meta.icon" />
+
                 <span>{{ t(item.meta?.title as string) }}</span>
             </el-menu-item>
         </el-tooltip>
 
         <!-- 在sub-menu内部的子项，也就是递归进来的菜单子项 -->
         <el-menu-item v-else :index="item.path">
-            <el-icon v-if="item.meta?.icon">
-                <component :is="item.meta.icon" />
-            </el-icon>
+            <!-- <el-icon v-if="item.meta?.icon"> -->
+            <!-- <component :is="item.meta.icon" /> -->
+            <!-- </el-icon> -->
+            <MenuIcon v-if="item.meta?.icon" :icon="item.meta.icon" />
+
             <span>{{ t(item.meta?.title as string) }}</span>
         </el-menu-item>
     </template>

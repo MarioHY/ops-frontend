@@ -19,7 +19,7 @@ import Header from './components/Header.vue';
                     </Header>
                 </el-header>
                 <el-main>
-                    Main
+                    <!-- Main -->
                     <!-- 标记子组件渲染到main -->
                     <router-view></router-view>
                 </el-main>
