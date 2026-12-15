@@ -20,7 +20,7 @@ const rules: FormRules = reactive({
     password: [{ required: true, message: '请输入密码', trigger: 'blur' }],
 });
 // 动态绑定disabled属性
-let loginButtonDisabled = ref(true);
+const loginButtonDisabled = ref(true);
 // 监听username和password输入情况
 watch([() => loginInfo.username, () => loginInfo.password], () => {
     // 这个validate是表单暴露的校验方法，执行一次全表单校验
@@ -42,7 +42,8 @@ watch([() => loginInfo.username, () => loginInfo.password], () => {
 // then和catch都是等待结果，等于login发请求返回promise
 // async函数,即使你return普通值，也会被自动包成 Promise(副作用),await只能在async用，
 // await等该Promise完成，拿到结果后再继续往下走
-const submitForm = async (formEl: FormInstance | undefined) => {
+// const submitForm = async (formEl: FormInstance | undefined) => {
+const submitForm = async () => {
     console.log('loginInfo:', loginInfo);
     try {
         // 输出为resolve传入的值
@@ -110,7 +111,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
                         style="margin: 10px auto 0px auto"
                         :disabled="loginButtonDisabled"
                         type="primary"
-                        @click="submitForm(loginRef)"
+                        @click="submitForm()"
                     >
                         登录
                     </el-button>
