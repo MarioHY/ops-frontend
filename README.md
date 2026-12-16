@@ -1,4 +1,4 @@
-# Vue 3 + TypeScript + Vite + SCSS 前端脚手架
+# OPS前端
 
 ## 1.环境配置
 
@@ -32,17 +32,7 @@ npm install scss --save
 npm install vue-i18n@11 --save
 ```
 
-## 前端服务部署
-
-### 如何部署
-
-1.编译 --> dist  
-2.nginx --> 工作目录 --> /usr/share/nginx/html,/var/www/html  
-3.COPY dist/ /usr/share/nginx/html --> frontxxx:xxx  
-4.push 到镜像仓库  
-5.docker run  
-6. xx.com / --> front  
-xx.com /api --> backend
+## 服务部署
 
 ### 使用docker部署
 
