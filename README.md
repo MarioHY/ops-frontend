@@ -44,10 +44,35 @@ npm install vue-i18n@11 --save
 6. xx.com / --> front  
 xx.com /api --> backend
 
-#### 使用docker部署
+### 使用docker部署
 
-代码编译
+#### 代码编译
 
 ```cmd
 npm run build
+```
+
+> vi Dockerfile
+
+```dockerfile
+FROM node:26-alpine AS build-stage
+WORKDIR /app
+COPY package*.json ./
+RUN npm config set registry https://registry.npmmirror.com && npm install
+COPY . .
+RUN npm run build
+
+FROM nginx:alpine
+COPY --from=build-stage /app/dist /usr/share/nginx/html
+EXPOSE 80
+```
+
+```bash
+docker build -t 192.168.29.14/app/ops-frontend:v1.0 .
+```
+
+> 测试
+
+```bash
+docker run -it --rm -p 80:80 192.168.29.14/app/ops-frontend:v1.0
 ```
