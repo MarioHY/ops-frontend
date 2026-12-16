@@ -1,0 +1,8 @@
+{
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.stylelint": "explicit", // 仅手动保存时触发
+        "source.fixAll.eslint": "explicit"
+    },
+    "files.eol": "\n"
+}
